@@ -2,7 +2,10 @@
 
     <Import Project="$(MSBuildThisFileDirectory)..\src\Directory.Build.props" />
 
+    <!-- Run on the newest .NET only. -->
     <PropertyGroup>
+        <TargetFrameworks></TargetFrameworks>
+        <TargetFramework>net10.0</TargetFramework>
         <IsPackable>false</IsPackable>
         <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     </PropertyGroup>
