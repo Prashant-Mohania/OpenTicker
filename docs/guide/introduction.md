@@ -3,7 +3,7 @@
 OpenTicker runs background jobs inside your .NET app. You mark a method as a job, and OpenTicker runs it now, at a set time or on a cron schedule. Jobs live in a database you choose, so they survive a restart and can be shared by several servers.
 
 ::: warning Preview
-OpenTicker is a preview, and its packages aren't on NuGet yet. [Getting started](./getting-started#_1-get-the-packages) shows how to build them from source.
+OpenTicker is a preview, and its API can still change before 1.0.0. Its packages are on [NuGet](https://www.nuget.org/packages/OpenTicker); add `--prerelease` when you install them.
 :::
 
 ## The two kinds of job
