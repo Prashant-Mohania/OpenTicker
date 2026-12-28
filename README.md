@@ -77,4 +77,4 @@ Replace the `TickerQ` packages with their `OpenTicker` counterparts, and `Ticker
 
 ## License
 
-[MIT OR Apache-2.0](LICENSE), at your choice.
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice. [NOTICE](NOTICE) says where the code comes from. The dashboard package also contains third-party JavaScript and icons, whose licenses are in its `THIRD-PARTY-NOTICES.txt`.

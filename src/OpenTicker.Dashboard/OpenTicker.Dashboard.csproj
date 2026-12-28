@@ -36,5 +36,6 @@
     <!-- Embed the dashboard -->
     <ItemGroup>
         <EmbeddedResource Include="wwwroot\dist\**\*" />
+        <None Include="wwwroot\dist\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
     </ItemGroup>
 </Project>

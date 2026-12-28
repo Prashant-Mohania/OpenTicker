@@ -18,4 +18,4 @@ dotnet test OpenTicker.slnx -c Release --no-build
 
 ## License
 
-Contributions are licensed under [MIT OR Apache-2.0](LICENSE). There is no contributor license agreement.
+Contributions are licensed under both [MIT](LICENSE-MIT) and [Apache-2.0](LICENSE-APACHE), and users may pick either. There is no contributor license agreement.
