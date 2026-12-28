@@ -35,7 +35,7 @@ jobs:
       - run: npm ci && npm run build
         working-directory: src/OpenTicker.Dashboard/wwwroot
       - run: dotnet build OpenTicker.slnx -c Release
-      - run: dotnet test OpenTicker.slnx -c Release --no-build
+      - run: dotnet test OpenTicker.slnx -c Release --no-build -m:1  # one at a time: some tests measure time
       - name: Pack
         run: |
           for project in src/*/*.csproj; do

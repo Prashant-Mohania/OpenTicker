@@ -4,6 +4,8 @@ using Xunit;
 
 namespace OpenTicker.Tests;
 
+// CronScheduleCache.TimeZoneInfo is static, so the classes that use it must not run in parallel.
+[Collection("TickerFunctionProviderState")]
 public class CronScheduleCacheTests
 {
     [Fact]

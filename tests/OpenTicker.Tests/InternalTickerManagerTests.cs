@@ -16,6 +16,8 @@ using OpenTicker.Utilities.Models;
 
 namespace OpenTicker.Tests;
 
+// CronScheduleCache.TimeZoneInfo is static, so the classes that use it must not run in parallel.
+[Collection("TickerFunctionProviderState")]
 public class InternalTickerManagerTests
 {
     public class FakeTimeTicker : TimeTickerEntity<FakeTimeTicker> { }

@@ -38,16 +38,19 @@ public class RestartThrottleManagerTests
         var triggerCount = 0;
         using var manager = new RestartThrottleManager(() => Interlocked.Increment(ref triggerCount));
 
+        var sinceFirst = System.Diagnostics.Stopwatch.StartNew();
         manager.RequestRestart();
         await Task.Delay(30); // Less than debounce window (50ms)
         manager.RequestRestart(); // Should reset the timer
+        var resetInTime = sinceFirst.ElapsedMilliseconds < 50;
         await Task.Delay(30); // Still less than full window from second request
 
         // Should not have triggered yet since timer was reset
         // After full debounce from the last request it should trigger
         await Task.Delay(100);
 
-        Assert.Equal(1, triggerCount);
+        // On a busy machine the second request can come after the window, and then both may trigger
+        Assert.InRange(triggerCount, 1, resetInTime ? 1 : 2);
     }
 
     [Fact]
