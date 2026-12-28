@@ -1,6 +1,6 @@
 # OpenTicker
 
-An open source background job scheduler for .NET, with compile-time job registration, one-off and cron jobs, your own database and a live dashboard.
+An open source background job scheduler for .NET, with compile-time job registration, one-off and cron jobs, and your own database.
 
 OpenTicker is a fork of [TickerQ](https://github.com/Arcenox-co/TickerQ), taken from its source while it was MIT OR Apache-2.0. It is not affiliated with Arcenox LLC. See [NOTICE](NOTICE).
 
@@ -66,15 +66,18 @@ public class MyService(ITimeTickerManager<TimeTickerEntity> manager)
 | `OpenTicker.EntityFrameworkCore` | Storage in PostgreSQL, SQL Server, SQLite or MySQL |
 | `OpenTicker.Caching.StackExchangeRedis` | Redis storage and coordination between nodes |
 | `OpenTicker.MongoDB` | MongoDB storage |
-| `OpenTicker.Dashboard` | Live dashboard |
 | `OpenTicker.Instrumentation.OpenTelemetry` | OpenTelemetry tracing |
 
 The packages support .NET 8, 9 and 10. Use the same version of every package.
 
+## Dashboard
+
+OpenTicker has no dashboard of its own. Use [JobPilot](https://github.com/Prashant-Mohania/JobPilot), an open source dashboard and REST API with sign-in, roles and run history. Its [OpenTicker guide](https://github.com/Prashant-Mohania/JobPilot/blob/main/docs/guide/openticker.md) shows how to add it.
+
 ## Moving from TickerQ 8.3, 9.3 or 10.4
 
-Replace the `TickerQ` packages with their `OpenTicker` counterparts, and `TickerQ` with `OpenTicker` in namespaces and in calls such as `AddTickerQ()`. Types such as `TickerFunction` and `TimeTickerEntity` keep their names, and the database schema is still `ticker`.
+Replace the `TickerQ` packages with their `OpenTicker` counterparts, and `TickerQ` with `OpenTicker` in namespaces and in calls such as `AddTickerQ()`. Types such as `TickerFunction` and `TimeTickerEntity` keep their names, and the database schema is still `ticker`. TickerQ's built-in dashboard isn't included, so replace `AddDashboard()` with JobPilot.
 
 ## License
 
-[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice. [NOTICE](NOTICE) says where the code comes from. The dashboard package also contains third-party JavaScript and icons, whose licenses are in its `THIRD-PARTY-NOTICES.txt`.
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice. [NOTICE](NOTICE) says where the code comes from.

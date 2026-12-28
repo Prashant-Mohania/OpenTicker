@@ -1,4 +1,3 @@
-using OpenTicker.Dashboard.DependencyInjection;
 using OpenTicker.DependencyInjection;
 using OpenTicker.MongoDB.DependencyInjection;
 using OpenTicker.Utilities.Base;
@@ -17,7 +16,6 @@ builder.Services.AddOpenTicker(options =>
             connectionString: builder.Configuration["Mongo:ConnectionString"] ?? "mongodb://localhost:27017",
             databaseName: builder.Configuration["Mongo:Database"] ?? "openticker");
     });
-    options.AddDashboard();
 });
 
 var app = builder.Build();
