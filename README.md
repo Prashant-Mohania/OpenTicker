@@ -69,9 +69,9 @@ public class MyService(ITimeTickerManager<TimeTickerEntity> manager)
 | `OpenTicker.Dashboard` | Live dashboard |
 | `OpenTicker.Instrumentation.OpenTelemetry` | OpenTelemetry tracing |
 
-Use the same version of every package.
+The packages support .NET 8, 9 and 10. Use the same version of every package.
 
-## Moving from TickerQ 10.4
+## Moving from TickerQ 8.3, 9.3 or 10.4
 
 Replace the `TickerQ` packages with their `OpenTicker` counterparts, and `TickerQ` with `OpenTicker` in namespaces and in calls such as `AddTickerQ()`. Types such as `TickerFunction` and `TimeTickerEntity` keep their names, and the database schema is still `ticker`.
 

@@ -13,7 +13,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="FlexLabs.EntityFrameworkCore.Upsert" Version="$(DotNetVersion)" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="$(DotNetVersion)" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="$(EfCoreVersion)" />
 		<ProjectReference Include="..\OpenTicker.Utilities\OpenTicker.Utilities.csproj" />
 	</ItemGroup>
 </Project>

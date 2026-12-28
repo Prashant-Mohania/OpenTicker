@@ -8,11 +8,10 @@ OpenTicker was forked from TickerQ commit `3acd0f31`. TickerQ's main branch from
 
 ## Build and test
 
-You need the .NET 10 SDK, Node.js for the dashboard, and Docker for the MongoDB tests.
+You need the .NET 10 SDK, the .NET 8 and 9 runtimes (add `-f net10.0` to test on one version), Node.js for the dashboard, and Docker for the MongoDB tests.
 
 ```bash
 (cd src/OpenTicker.Dashboard/wwwroot && npm ci && npm run build)
-dotnet build src/OpenTicker.SourceGenerator -c Release
 dotnet build OpenTicker.slnx -c Release
 dotnet test OpenTicker.slnx -c Release --no-build
 ```
