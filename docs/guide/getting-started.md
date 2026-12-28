@@ -2,23 +2,15 @@
 
 This adds OpenTicker to an ASP.NET Core app, runs one job, and then stores jobs in SQLite.
 
-## 1. Get the packages
+## 1. Install the package
 
-The packages aren't on NuGet yet, so build them yourself. You need the .NET 10 SDK.
-
-```bash
-git clone https://github.com/Prashant-Mohania/OpenTicker.git
-cd OpenTicker
-dotnet build OpenTicker.slnx -c Release
-dotnet pack OpenTicker.slnx -c Release --no-build -o packages
-dotnet nuget add source "$PWD/packages" --name openticker-local
-```
-
-These commands work in Bash and in PowerShell. Then, in your app's folder:
+In your app's folder:
 
 ```bash
 dotnet add package OpenTicker --prerelease
 ```
+
+OpenTicker is a preview, so the command needs `--prerelease`.
 
 ## 2. Register OpenTicker
 
