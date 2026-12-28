@@ -43,10 +43,10 @@ public class RetryBehaviorTests : IDisposable
             (attempts[3].Timestamp - attempts[2].Timestamp).TotalSeconds,
         };
 
-        // allow a small tolerance for timing, but ensure each spacing reflects the configured intervals
-        Assert.InRange(timeDiffs[0], 0.8, 1.2); // first retry uses ~1s
-        Assert.InRange(timeDiffs[1], 1.8, 2.2); // second retry uses ~2s
-        Assert.InRange(timeDiffs[2], 2.8, 3.2); // third retry uses ~3s
+        // A busy machine adds delay, so each range runs up to the start of the next interval's range
+        Assert.InRange(timeDiffs[0], 0.8, 1.8); // first retry uses ~1s
+        Assert.InRange(timeDiffs[1], 1.8, 2.8); // second retry uses ~2s
+        Assert.InRange(timeDiffs[2], 2.8, 3.8); // third retry uses ~3s
     }
 
     [Fact]

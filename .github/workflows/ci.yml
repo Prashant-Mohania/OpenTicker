@@ -27,4 +27,4 @@ jobs:
       - run: dotnet build OpenTicker.slnx -c Release
       - name: No TickerQ packages may be restored
         run: "! ls -d ~/.nuget/packages/tickerq* 2>/dev/null"
-      - run: dotnet test OpenTicker.slnx -c Release --no-build
+      - run: dotnet test OpenTicker.slnx -c Release --no-build -m:1  # one at a time: some tests measure time

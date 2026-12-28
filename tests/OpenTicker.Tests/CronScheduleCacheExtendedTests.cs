@@ -12,6 +12,8 @@ namespace OpenTicker.Tests;
 /// Each test uses unique cron expressions or invalidates after use to avoid
 /// cross-test interference from the static cache.
 /// </summary>
+// CronScheduleCache.TimeZoneInfo is static, so the classes that use it must not run in parallel.
+[Collection("TickerFunctionProviderState")]
 public class CronScheduleCacheExtendedTests : IDisposable
 {
     public CronScheduleCacheExtendedTests()
