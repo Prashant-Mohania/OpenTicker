@@ -2,14 +2,14 @@
 
 An open source background job scheduler for .NET, with compile-time job registration, one-off and cron jobs, and your own database.
 
-OpenTicker is a fork of [TickerQ](https://github.com/Arcenox-co/TickerQ), taken from its source while it was MIT OR Apache-2.0. It is not affiliated with Arcenox LLC. See [NOTICE](NOTICE).
+OpenTicker is a fork of [TickerQ](https://github.com/Arcenox-co/TickerQ), taken from its source while it was MIT OR Apache-2.0. It is not affiliated with Arcenox LLC. See [NOTICE](https://github.com/Prashant-Mohania/OpenTicker/blob/main/NOTICE).
 
-> **Preview.** No packages are published yet.
+> **Preview.** The API can still change before 1.0.0.
 
 ## Quick Start
 
 ```bash
-dotnet add package OpenTicker
+dotnet add package OpenTicker --prerelease
 ```
 
 ### 1. Register services
@@ -80,4 +80,4 @@ Replace the `TickerQ` packages with their `OpenTicker` counterparts, and `Ticker
 
 ## License
 
-[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice. [NOTICE](NOTICE) says where the code comes from.
+[MIT](https://github.com/Prashant-Mohania/OpenTicker/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/Prashant-Mohania/OpenTicker/blob/main/LICENSE-APACHE), at your choice. [NOTICE](https://github.com/Prashant-Mohania/OpenTicker/blob/main/NOTICE) says where the code comes from.

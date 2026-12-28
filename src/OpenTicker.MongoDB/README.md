@@ -7,7 +7,7 @@ Uses the official `MongoDB.Driver` directly. No EF Core, no ODM.
 ## Install
 
 ```bash
-dotnet add package OpenTicker.MongoDB
+dotnet add package OpenTicker.MongoDB --prerelease
 ```
 
 ## Usage
