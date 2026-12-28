@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<PackageId>OpenTicker.MongoDB</PackageId>
+		<Authors>Prashant Mohania; Alex Brown</Authors>
+		<Description>MongoDB persistence provider for OpenTicker. Uses the official MongoDB.Driver — no EF Core, no ODM.</Description>
+		<PackageTags>$(PackageTags);mongodb;mongo</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="MongoDB.Driver" Version="3.9.0" />
+		<ProjectReference Include="..\OpenTicker.Utilities\OpenTicker.Utilities.csproj" />
+	</ItemGroup>
+</Project>

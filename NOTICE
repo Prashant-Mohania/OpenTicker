@@ -1,0 +1,17 @@
+OpenTicker
+Copyright 2026-present Prashant Mohania and the OpenTicker contributors
+
+OpenTicker is a fork of TickerQ (https://github.com/Arcenox-co/TickerQ).
+Copyright 2025-present Arcenox LLC and the TickerQ contributors.
+
+It was forked from TickerQ commit 3acd0f314a351817a3159d7d29a3798c8612a263 (5 July 2026), which is licensed
+under MIT OR Apache-2.0. The files from that commit were changed: TickerQ was
+renamed to OpenTicker throughout, and the TickerQ Hub clients, the contributor
+license agreement, the release workflows and Arcenox's logos were removed. The
+git history keeps the original commits and their authors.
+
+TickerQ 8.5.0, 9.5.0, 10.5.0, 11.5.0 and later are under a commercial license.
+OpenTicker contains no material from those versions.
+
+OpenTicker is not affiliated with or endorsed by Arcenox LLC. TickerQ is a name of
+Arcenox LLC and is used here only to say where OpenTicker came from.

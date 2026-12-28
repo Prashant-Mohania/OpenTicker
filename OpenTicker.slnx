@@ -1,0 +1,38 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/.Solution Items/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/OpenTicker.Benchmarks/OpenTicker.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/OpenTicker.Sample.ApplicationDbContext/OpenTicker.Sample.ApplicationDbContext.csproj" />
+    <Project Path="samples/OpenTicker.Sample.Console/OpenTicker.Sample.Console.csproj" />
+    <Project Path="samples/OpenTicker.Sample.MongoDB/OpenTicker.Sample.MongoDB.csproj" />
+    <Project Path="samples/OpenTicker.Sample.WebApi/OpenTicker.Sample.WebApi.csproj" />
+    <Project Path="samples/OpenTicker.Sample.WorkerService/OpenTicker.Sample.WorkerService.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src/Directory.Build.props" />
+    <Project Path="src/OpenTicker.Caching.StackExchangeRedis/OpenTicker.Caching.StackExchangeRedis.csproj" />
+    <Project Path="src/OpenTicker.Dashboard/OpenTicker.Dashboard.csproj" />
+    <Project Path="src/OpenTicker.EntityFrameworkCore/OpenTicker.EntityFrameworkCore.csproj" />
+    <Project Path="src/OpenTicker.Instrumentation.OpenTelemetry/OpenTicker.Instrumentation.OpenTelemetry.csproj" />
+    <Project Path="src/OpenTicker.MongoDB/OpenTicker.MongoDB.csproj" />
+    <Project Path="src/OpenTicker.SourceGenerator/OpenTicker.SourceGenerator.csproj" />
+    <Project Path="src/OpenTicker.Utilities/OpenTicker.Utilities.csproj" />
+    <Project Path="src/OpenTicker/OpenTicker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenTicker.Caching.StackExchangeRedis.Tests/OpenTicker.Caching.StackExchangeRedis.Tests.csproj" />
+    <Project Path="tests/OpenTicker.EntityFrameworkCore.Tests/OpenTicker.EntityFrameworkCore.Tests.csproj" />
+    <Project Path="tests/OpenTicker.MongoDB.Tests/OpenTicker.MongoDB.Tests.csproj" />
+    <Project Path="tests/OpenTicker.SourceGenerator.Tests/OpenTicker.SourceGenerator.Tests.csproj" />
+    <Project Path="tests/OpenTicker.Tests/OpenTicker.Tests.csproj" />
+  </Folder>
+</Solution>

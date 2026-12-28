@@ -1,50 +1,15 @@
-<h1 align="center">
-  <img src="https://tickerq.net/tickerq-logo.svg" alt="TickerQ Logo" width="140" />
-  <br />
-  TickerQ
-</h1>
+# OpenTicker
 
-<p align="center">
-  <strong>The modern job scheduler for .NET</strong><br />
-  Source-generated task scheduling with built-in persistence, cron & time-based execution, and real-time monitoring.
-</p>
+An open source background job scheduler for .NET, with compile-time job registration, one-off and cron jobs, your own database and a live dashboard.
 
-<p align="center">
-  <a href="https://www.nuget.org/packages/tickerq"><img src="https://img.shields.io/nuget/dt/tickerq.svg?style=flat-square" alt="NuGet Downloads" /></a>
-  <a href="https://www.nuget.org/packages/tickerq"><img src="https://img.shields.io/nuget/vpre/tickerq.svg?style=flat-square" alt="NuGet Version" /></a>
-  <a href="https://github.com/Arcenox-co/TickerQ/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Arcenox-co/TickerQ/build.yml?branch=main&style=flat-square" alt="Build Status" /></a>
-  <a href="https://tickerq.net"><img src="https://img.shields.io/badge/docs-tickerq.net-blue?style=flat-square" alt="Documentation" /></a>
-  <a href="https://discord.gg/ZJemWvp9MK"><img src="https://img.shields.io/badge/discord-TickerQ-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-  <a href="https://opencollective.com/tickerq"><img src="https://opencollective.com/tickerq/tiers/badge.svg?style=flat-square" alt="OpenCollective" /></a>
-</p>
+OpenTicker is a fork of [TickerQ](https://github.com/Arcenox-co/TickerQ), taken from its source while it was MIT OR Apache-2.0. It is not affiliated with Arcenox LLC. See [NOTICE](NOTICE).
 
----
-
-## Why TickerQ?
-
-| | |
-|---|---|
-| **Zero reflection, AOT ready** | Source generators at compile time. No runtime reflection, no magic strings, fully trimmable. |
-| **Your database** | EF Core (PostgreSQL, SQL Server, SQLite, MySQL) or Redis. No separate storage. |
-| **Real-time dashboard** | Built-in SignalR dashboard. Monitor, inspect, manage — no paid add-ons. |
-| **Multi-node** | Redis heartbeats, dead-node cleanup, lock-based coordination. Just add instances. |
-| **Minimal setup** | `AddTickerQ()` → decorate a method → schedule. Minutes, not hours. |
-
-## Features
-
-- **Time & cron scheduling** — one-off and recurring jobs
-- **Source-generated** — compile-time function registration for maximum performance
-- **Dual persistence** — EF Core (PostgreSQL, SQL Server, SQLite, MySQL) or Redis
-- **Live dashboard** — real-time UI with SignalR — [screenshots](https://tickerq.net/features/dashboard.html#dashboard-screenshots)
-- **Retry & throttling** — configurable retry policies with backoff
-- **Dependency injection** — first-class DI support
-- **Multi-node** — distributed coordination via Redis heartbeats and dead-node cleanup
-- **Hub** — centralized scheduling across applications via [TickerQ Hub](https://hub.tickerq.net)
+> **Preview.** No packages are published yet.
 
 ## Quick Start
 
 ```bash
-dotnet add package TickerQ
+dotnet add package OpenTicker
 ```
 
 ### 1. Register services
@@ -52,17 +17,17 @@ dotnet add package TickerQ
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddTickerQ();
+builder.Services.AddOpenTicker();
 
 var app = builder.Build();
-app.UseTickerQ();
+app.UseOpenTicker();
 app.Run();
 ```
 
 ### 2. Create a job
 
 ```csharp
-using TickerQ.Utilities.Base;
+using OpenTicker.Utilities.Base;
 
 public class MyJobs
 {
@@ -71,7 +36,7 @@ public class MyJobs
         TickerFunctionContext context,
         CancellationToken cancellationToken)
     {
-        Console.WriteLine($"Hello from TickerQ! Job ID: {context.Id}");
+        Console.WriteLine($"Hello from OpenTicker! Job ID: {context.Id}");
     }
 }
 ```
@@ -94,44 +59,22 @@ public class MyService(ITimeTickerManager<TimeTickerEntity> manager)
 
 ## Packages
 
-| Package | Description |
-|---------|------------|
-| [`TickerQ`](https://www.nuget.org/packages/TickerQ) | Core scheduler engine |
-| [`TickerQ.Utilities`](https://www.nuget.org/packages/TickerQ.Utilities) | Shared types, entities, and interfaces |
-| [`TickerQ.EntityFrameworkCore`](https://www.nuget.org/packages/TickerQ.EntityFrameworkCore) | EF Core persistence provider |
-| [`TickerQ.Caching.StackExchangeRedis`](https://www.nuget.org/packages/TickerQ.Caching.StackExchangeRedis) | Redis persistence and distributed coordination |
-| [`TickerQ.Dashboard`](https://www.nuget.org/packages/TickerQ.Dashboard) | Real-time dashboard UI |
-| [`TickerQ.Instrumentation.OpenTelemetry`](https://www.nuget.org/packages/TickerQ.Instrumentation.OpenTelemetry) | OpenTelemetry tracing |
-| [`TickerQ.SourceGenerator`](https://www.nuget.org/packages/TickerQ.SourceGenerator) | Compile-time function registration |
+| Package | What it does |
+|---|---|
+| `OpenTicker` | Scheduler engine and source generator |
+| `OpenTicker.Utilities` | Shared types, entities and interfaces |
+| `OpenTicker.EntityFrameworkCore` | Storage in PostgreSQL, SQL Server, SQLite or MySQL |
+| `OpenTicker.Caching.StackExchangeRedis` | Redis storage and coordination between nodes |
+| `OpenTicker.MongoDB` | MongoDB storage |
+| `OpenTicker.Dashboard` | Live dashboard |
+| `OpenTicker.Instrumentation.OpenTelemetry` | OpenTelemetry tracing |
 
-> **Note:** All packages are versioned together. Always update all packages to the same version.
+Use the same version of every package.
 
-## TickerQ Hub
+## Moving from TickerQ 10.4
 
-Centralized scheduling across applications — [hub.tickerq.net](https://hub.tickerq.net)
-
-## Documentation
-
-Full documentation at **[tickerq.net](https://tickerq.net)** — docs are open-source at [TickerQ-UI](https://github.com/Arcenox-co/TickerQ-UI).
-
-## Sponsors & Backers
-
-Support TickerQ through [OpenCollective](https://opencollective.com/tickerq).
-
-<a href="https://opencollective.com/tickerq"><img src="https://opencollective.com/tickerq/backers.svg?width=890" /></a>
-
-## Contributing
-
-PRs, ideas, and issues are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) and sign the [CLA](CLA.md) before submitting a pull request.
-
-## Contributors
-
-Thanks to all our wonderful contributors! See [CONTRIBUTORS.md](CONTRIBUTORS.md) for details.
-
-<a href="https://github.com/Arcenox-co/TickerQ/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Arcenox-co/TickerQ" />
-</a>
+Replace the `TickerQ` packages with their `OpenTicker` counterparts, and `TickerQ` with `OpenTicker` in namespaces and in calls such as `AddTickerQ()`. Types such as `TickerFunction` and `TimeTickerEntity` keep their names, and the database schema is still `ticker`.
 
 ## License
 
-Dual licensed under **MIT** and **Apache 2.0** © [Arcenox LLC](https://arcenox.com)
+[MIT OR Apache-2.0](LICENSE), at your choice.
