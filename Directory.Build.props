@@ -1,9 +1,9 @@
 ﻿<Project>
 
     <PropertyGroup>
-        <Authors>Albert Kunushevci</Authors>
-        <Company>Arcenox LLC</Company>
-        <Copyright>Copyright © 2025 Arcenox LLC</Copyright>
+        <Authors>Prashant Mohania</Authors>
+        <Company>Prashant Mohania</Company>
+        <Copyright>Copyright 2025-present Arcenox LLC; 2026-present Prashant Mohania</Copyright>
     </PropertyGroup>
 
 </Project>
