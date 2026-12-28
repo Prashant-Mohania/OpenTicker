@@ -9,4 +9,5 @@ This package enables persistence of time-based and cron-based jobs using EF Core
 ## 📦 Installation
 
 ```bash
-dotnet add package OpenTicker.EntityFrameworkCore
+dotnet add package OpenTicker.EntityFrameworkCore --prerelease
+```

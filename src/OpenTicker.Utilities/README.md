@@ -8,4 +8,5 @@ Part of the [OpenTicker](https://github.com/Prashant-Mohania/OpenTicker) suite.
 ## 📦 Installation
 
 ```bash
-dotnet add package OpenTicker.Utilities
+dotnet add package OpenTicker.Utilities --prerelease
+```
