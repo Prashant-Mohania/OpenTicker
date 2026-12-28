@@ -116,6 +116,7 @@ namespace OpenTicker.SourceGenerator
                     usedFunctionNames, productionContext);
 
                 TickerFunctionValidator.ValidateMethodParameters(methodDecl, methodSymbol, productionContext);
+                TickerFunctionValidator.ValidateNotAsyncVoid(methodDecl, methodSymbol, productionContext);
 
                 methods.Add(method);
             }

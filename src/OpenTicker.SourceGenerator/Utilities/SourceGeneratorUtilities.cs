@@ -60,6 +60,15 @@ namespace OpenTicker.SourceGenerator.Utilities
         }
 
         /// <summary>
+        /// Determines if a method returns Task, Task&lt;T&gt;, ValueTask or ValueTask&lt;T&gt;, however the type is written.
+        /// </summary>
+        public static bool ReturnsTask(IMethodSymbol method)
+        {
+            return (method.ReturnType.Name == "Task" || method.ReturnType.Name == "ValueTask")
+                   && method.ReturnType.ContainingNamespace?.ToDisplayString() == "System.Threading.Tasks";
+        }
+
+        /// <summary>
         /// Formats the generated code using Roslyn's syntax tree formatting.
         /// </summary>
         public static string FormatCode(string code)

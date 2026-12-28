@@ -230,7 +230,9 @@ internal class TickerExecutionTaskHandler : ITickerExecutionTaskHandler
                 context.RetryCount = attempt;
                 break;
             }
-            catch (TaskCanceledException ex)
+            // ThrowIfCancellationRequested throws a plain OperationCanceledException, which counts as
+            // stopped only if a stop was requested. Otherwise it's an error in the job.
+            catch (OperationCanceledException ex) when (ex is TaskCanceledException || cancellationTokenSource.IsCancellationRequested)
             {
                 context.SetProperty(x => x.Status, TickerStatus.Cancelled)
                     .SetProperty(x => x.ExecutedAt, _clock.UtcNow)

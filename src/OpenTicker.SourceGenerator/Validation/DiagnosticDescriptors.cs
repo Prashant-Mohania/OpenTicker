@@ -97,6 +97,15 @@ namespace OpenTicker.SourceGenerator.Validation
             true
         );
 
+        public static readonly DiagnosticDescriptor AsyncVoidMethod = new DiagnosticDescriptor(
+            "TQ012",
+            "TickerFunction is async void",
+            "The method '{0}' is async void, so OpenTicker can't tell when it ends or fails. Return Task instead.",
+            "OpenTicker.SourceGenerator",
+            DiagnosticSeverity.Error,
+            true
+        );
+
         public static readonly DiagnosticDescriptor InvalidMaxConcurrency = new DiagnosticDescriptor(
             "TQ011",
             "Invalid maxConcurrency value",

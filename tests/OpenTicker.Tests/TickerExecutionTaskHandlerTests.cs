@@ -222,6 +222,37 @@ public class TickerExecutionTaskHandlerTests : IDisposable
             Arg.Is(context.Type));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    public async Task ExecuteTaskAsync_SetsStatusCancelled_WhenStoppedJobThrowsIfCancellationRequested(int retries)
+    {
+        var attempts = 0;
+        var context = CreateContext(ct: (token, _, functionContext) =>
+        {
+            attempts++;
+            functionContext.RequestCancellation();
+            token.ThrowIfCancellationRequested();
+            return Task.CompletedTask;
+        });
+        context.Retries = retries;
+
+        await _handler.ExecuteTaskAsync(context, isDue: false);
+
+        Assert.Equal(TickerStatus.Cancelled, context.Status);
+        Assert.Equal(1, attempts);
+    }
+
+    [Fact]
+    public async Task ExecuteTaskAsync_SetsStatusFailed_WhenOperationCanceledWithoutAStopRequest()
+    {
+        var context = CreateContext(ct: (_, _, _) => throw new OperationCanceledException("something else was cancelled"));
+
+        await _handler.ExecuteTaskAsync(context, isDue: false);
+
+        Assert.Equal(TickerStatus.Failed, context.Status);
+    }
+
     #endregion
 
     #region TerminateExecutionException Path

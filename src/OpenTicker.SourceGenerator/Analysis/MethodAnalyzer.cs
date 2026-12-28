@@ -36,7 +36,7 @@ namespace OpenTicker.SourceGenerator.Analysis
 
             var fullClassName = SourceGeneratorUtilities.GetFullClassName(classDecl);
             var isStatic = methodDecl.Modifiers.Any(m => m.IsKind(SyntaxKind.StaticKeyword));
-            var isAsync = SourceGeneratorUtilities.IsMethodAwaitable(methodDecl);
+            var isAsync = SourceGeneratorUtilities.ReturnsTask(methodSymbol);
 
             var model = new TickerMethodModel
             {

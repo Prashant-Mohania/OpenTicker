@@ -60,6 +60,8 @@ Stopping cancels the job's `CancellationToken`, so pass that token to everything
 - From inside the job, call `context.RequestCancellation()`.
 - From elsewhere, call `TickerCancellationTokenManager.RequestTickerCancellationById(id)`. It returns `false` if that job isn't running **on this server**.
 
-::: warning ThrowIfCancellationRequested counts as a failure
-A run is marked `Cancelled` only when it ends with a `TaskCanceledException`, which is what `Task.Delay` and most async calls throw. `cancellationToken.ThrowIfCancellationRequested()` throws a plain `OperationCanceledException`, so with no retries left the run is marked `Failed`. Until that changes, throw `new TaskCanceledException()` yourself when you check the token by hand.
+A stopped run is marked `Cancelled` and isn't retried.
+
+::: warning In 1.0.0-preview.1
+A job that stops itself with `cancellationToken.ThrowIfCancellationRequested()` is marked `Failed` in that version. Throw `new TaskCanceledException()` instead. Later versions don't need this.
 :::

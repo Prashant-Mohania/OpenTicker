@@ -12,7 +12,7 @@ public async Task DailyAsync(TickerFunctionContext context, CancellationToken ca
 
 The rules:
 
-- The method returns `Task`. A `void` or `ValueTask` job doesn't compile.
+- The method returns `Task`, `ValueTask` or nothing. An `async` job can't return `void`. In 1.0.0-preview.1, only `Task` compiles.
 - The class and method are `public` or `internal`, and the class isn't abstract or nested.
 - The parameters can be a `TickerFunctionContext`, a `TickerFunctionContext<T>` and a `CancellationToken`, or none.
 
@@ -126,3 +126,4 @@ builder.Services.AddOpenTicker(options =>
 | TQ009 | A parameter has a type that jobs can't take |
 | TQ010 | More than one constructor has `[OpenTickerConstructor]` |
 | TQ011 | `maxConcurrency` is negative |
+| TQ012 | The method is `async void`. Return `Task` instead. |
