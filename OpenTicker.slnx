@@ -20,7 +20,6 @@
   <Folder Name="/src/">
     <File Path="src/Directory.Build.props" />
     <Project Path="src/OpenTicker.Caching.StackExchangeRedis/OpenTicker.Caching.StackExchangeRedis.csproj" />
-    <Project Path="src/OpenTicker.Dashboard/OpenTicker.Dashboard.csproj" />
     <Project Path="src/OpenTicker.EntityFrameworkCore/OpenTicker.EntityFrameworkCore.csproj" />
     <Project Path="src/OpenTicker.Instrumentation.OpenTelemetry/OpenTicker.Instrumentation.OpenTelemetry.csproj" />
     <Project Path="src/OpenTicker.MongoDB/OpenTicker.MongoDB.csproj" />

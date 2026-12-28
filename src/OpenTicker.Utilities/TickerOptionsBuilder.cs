@@ -58,7 +58,6 @@ namespace OpenTicker.Utilities
         Func<IServiceProvider, System.Threading.Tasks.Task> ITickerOptionsSeeding.CronSeederAction => CronSeederAction;
 
         internal Action<IServiceCollection> ExternalProviderConfigServiceAction { get; set; }
-        internal Action<IServiceCollection> DashboardServiceAction { get; set; }
         internal Type TickerExceptionHandlerType { get; private set; }
 
         public TickerOptionsBuilder<TTimeTicker, TCronTicker> ConfigureScheduler(Action<SchedulerOptionsBuilder> schedulerOptionsBuilder)
@@ -225,9 +224,6 @@ namespace OpenTicker.Utilities
 
         internal void UseExternalProviderApplication(Action<IServiceProvider> action)
             => _tickerExecutionContext.ExternalProviderApplicationAction = action;
-
-        internal void UseDashboardApplication(Action<object> action)
-            => _tickerExecutionContext.DashboardApplicationAction = action;
     }
 
     public class SchedulerOptionsBuilder

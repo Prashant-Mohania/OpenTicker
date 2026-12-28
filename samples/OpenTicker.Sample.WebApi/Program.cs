@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using OpenTicker.Dashboard.DependencyInjection;
 using OpenTicker.DependencyInjection;
 using OpenTicker.EntityFrameworkCore.DbContextFactory;
 using OpenTicker.EntityFrameworkCore.DependencyInjection;
@@ -21,7 +20,6 @@ builder.Services.AddOpenTicker(options =>
                 b => b.MigrationsAssembly("OpenTicker.Sample.WebApi"));
         });
     });
-    options.AddDashboard();
 });
 
 var app = builder.Build();

@@ -26,7 +26,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\src\OpenTicker.Caching.StackExchangeRedis\OpenTicker.Caching.StackExchangeRedis.csproj" />
-      <ProjectReference Include="..\..\src\OpenTicker.Dashboard\OpenTicker.Dashboard.csproj" />
       <ProjectReference Include="..\..\src\OpenTicker.Utilities\OpenTicker.Utilities.csproj" />
       <ProjectReference Include="..\..\src\OpenTicker\OpenTicker.csproj" />
     </ItemGroup>

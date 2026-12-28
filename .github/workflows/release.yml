@@ -25,15 +25,10 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - name: The tag must match the version in src/Directory.Build.props
         run: |
           version=$(dotnet msbuild src/OpenTicker/OpenTicker.csproj -getProperty:Version)
           test "$GITHUB_REF_NAME" = "v$version" || { echo "Tag $GITHUB_REF_NAME, version $version"; exit 1; }
-      - run: npm ci && npm run build
-        working-directory: src/OpenTicker.Dashboard/wwwroot
       - run: dotnet build OpenTicker.slnx -c Release
       - run: dotnet test OpenTicker.slnx -c Release --no-build -m:1  # one at a time: some tests measure time
       - name: Pack

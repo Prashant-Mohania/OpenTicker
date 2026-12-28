@@ -19,11 +19,6 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci && npm run build
-        working-directory: src/OpenTicker.Dashboard/wwwroot
       - run: dotnet build OpenTicker.slnx -c Release
       - name: No TickerQ packages may be restored
         run: "! ls -d ~/.nuget/packages/tickerq* 2>/dev/null"
