@@ -4,7 +4,13 @@ An open source background job scheduler for .NET, with compile-time job registra
 
 OpenTicker is a fork of [TickerQ](https://github.com/Arcenox-co/TickerQ), taken from its source while it was MIT OR Apache-2.0. It is not affiliated with Arcenox LLC. See [NOTICE](https://github.com/Prashant-Mohania/OpenTicker/blob/main/NOTICE).
 
+<<<<<<< Updated upstream
 > **Preview.** The API can still change before 1.0.0.
+=======
+**[Read the documentation](https://prashant-mohania.github.io/OpenTicker/)**
+
+> **Preview.** No packages are published yet.
+>>>>>>> Stashed changes
 
 ## Quick Start
 

@@ -46,3 +46,8 @@ tmpgen/
 
 # Local issue tracking
 openticker_open_issues.md
+
+# VitePress documentation
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
