@@ -75,6 +75,24 @@ namespace OpenTicker.SourceGenerator.Validation
         }
 
         /// <summary>
+        /// Rejects async void methods: nothing can wait for them, and their exceptions would end the process.
+        /// </summary>
+        public static void ValidateNotAsyncVoid(
+            MethodDeclarationSyntax methodDeclaration,
+            IMethodSymbol methodSymbol,
+            SourceProductionContext context)
+        {
+            if (methodSymbol.IsAsync && methodSymbol.ReturnsVoid)
+            {
+                context.ReportDiagnostic(Diagnostic.Create(
+                    DiagnosticDescriptors.AsyncVoidMethod,
+                    methodDeclaration.Identifier.GetLocation(),
+                    methodDeclaration.Identifier.Text
+                ));
+            }
+        }
+
+        /// <summary>
         /// Validates cron expression format and correctness.
         /// </summary>
         public static void ValidateCronExpression(

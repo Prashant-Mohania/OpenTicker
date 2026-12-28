@@ -83,7 +83,7 @@ namespace {{NAMESPACE}}
         /// Delegate body: async instance method with generic context
         /// </summary>
         internal const string DelegateBodyAsyncGenericContext = @"                    var genericContext = await global::OpenTicker.Utilities.TickerRequestProvider.ToGenericContextAsync<{{GENERIC_TYPE}}>(context, cancellationToken);
-                    await {{METHOD_CALL}};";
+                    {{AWAIT_KEYWORD}}{{METHOD_CALL}};";
 
         /// <summary>
         /// Delegate body: async instance method with regular params
@@ -93,7 +93,8 @@ namespace {{NAMESPACE}}
         /// <summary>
         /// Delegate body: sync (void) instance method
         /// </summary>
-        internal const string DelegateBodySync = @"                    {{METHOD_CALL}};";
+        internal const string DelegateBodySync = @"                    {{METHOD_CALL}};
+                    return global::System.Threading.Tasks.Task.CompletedTask;";
 
         /// <summary>
         /// Request type registration block

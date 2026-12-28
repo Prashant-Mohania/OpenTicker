@@ -71,6 +71,7 @@ namespace OpenTicker.SourceGenerator.Generation
             {
                 return Templates.DelegateBodyAsyncGenericContext
                     .Replace("{{GENERIC_TYPE}}", method.GenericRequestTypeFullName)
+                    .Replace("{{AWAIT_KEYWORD}}", method.IsAsync ? "await " : "")
                     .Replace("{{METHOD_CALL}}", methodCall);
             }
 

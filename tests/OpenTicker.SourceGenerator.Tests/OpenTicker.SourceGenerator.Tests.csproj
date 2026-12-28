@@ -22,6 +22,7 @@
         <ProjectReference Include="..\..\src\OpenTicker.SourceGenerator\OpenTicker.SourceGenerator.csproj"
                           OutputItemType=""
                           ReferenceOutputAssembly="true" />
+        <ProjectReference Include="..\..\src\OpenTicker.Utilities\OpenTicker.Utilities.csproj" />
     </ItemGroup>
 
 </Project>
