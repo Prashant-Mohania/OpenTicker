@@ -32,7 +32,7 @@
 
     <ItemGroup>
         <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
-        <None Include="..\..\LICENSE;..\..\NOTICE" Pack="true" PackagePath="\" />
+        <None Include="..\..\LICENSE-MIT;..\..\LICENSE-APACHE;..\..\NOTICE" Pack="true" PackagePath="\" />
     </ItemGroup>
 
     <ItemGroup>
