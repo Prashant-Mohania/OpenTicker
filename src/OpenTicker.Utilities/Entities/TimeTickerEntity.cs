@@ -50,6 +50,7 @@ namespace OpenTicker.Utilities.Entities
                 Action = action,
                 Id = Id,
                 ParentId = parentId,
+                RunCondition = parentId is null ? null : RunCondition,
                 Function = Function,
                 Description = Description,
                 Status = Status,

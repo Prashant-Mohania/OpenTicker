@@ -41,6 +41,9 @@ namespace OpenTicker.Utilities.Interfaces
         /// <summary>The cron ticker of an occurrence, or the previous step of a chained time ticker.</summary>
         public Guid? ParentId { get; init; }
 
+        /// <summary>How the previous step has to end for this step of a chain to run. Null while the step runs.</summary>
+        public RunCondition? RunCondition { get; init; }
+
         public string Function { get; init; }
         public string Description { get; init; }
 

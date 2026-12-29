@@ -33,7 +33,7 @@ public class MyListener : IOpenTickerChangeListener
 }
 ```
 
-`OpenTickerChange` says what changed (`Subject`, `Action`, `Id`, `ParentId`) and, except for a removed job, the function, status, times, tries and error. Job arguments are never included. An error text can hold private data, so check before you send it to other servers.
+`OpenTickerChange` says what changed (`Subject`, `Action`, `Id`, `ParentId`) and, except for a removed job, the function, status, times, tries and error. For a new step of a chain, `RunCondition` says when it runs. Job arguments are never included. An error text can hold private data, so check before you send it to other servers.
 
 Only changes made on this server are reported. For several servers, pass them on yourself, for example through Redis.
 

@@ -111,9 +111,12 @@ public class ChangeListenerTests : IDisposable
     public async Task Every_step_of_a_new_chain_is_reported()
     {
         var root = Time();
-        root.Children.Add(Time());
+        var step = Time();
+        step.RunCondition = RunCondition.OnFailure;
+        root.Children.Add(step);
         await ((ITimeTickerManager<TimeTickerEntity>)_manager).AddAsync(root);
-        Assert.Equal(new[] { (root.Id, null), (root.Children.Single().Id, (Guid?)root.Id) }, _changes.Select(c => (c.Id, c.ParentId)));
+        Assert.Equal(new[] { (root.Id, null, null), (step.Id, (Guid?)root.Id, (RunCondition?)RunCondition.OnFailure) },
+            _changes.Select(c => (c.Id, c.ParentId, c.RunCondition)));
     }
 
     [Fact]
