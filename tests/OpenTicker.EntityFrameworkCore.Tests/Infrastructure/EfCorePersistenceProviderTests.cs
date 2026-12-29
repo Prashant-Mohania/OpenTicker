@@ -1286,4 +1286,27 @@ public class EfCorePersistenceProviderTests : IAsyncLifetime
         Assert.Single(results);
         Assert.Equal(acquirable.Id, results[0].Id);
     }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task UpdateCronOccurrence_StatusChange_SetsUpdatedAt(bool unified)
+    {
+        var cron = CreateCronTicker();
+        await SeedCronTickers(cron);
+        var occurrence = CreateCronOccurrence(cron.Id, status: TickerStatus.InProgress, lockHolder: NodeId, lockedAt: _fixedNow);
+        await SeedCronOccurrences(occurrence);
+
+        var context = new InternalFunctionContext { TickerId = occurrence.Id, Type = TickerType.CronTickerOccurrence }
+            .SetProperty(x => x.Status, TickerStatus.Done);
+        if (unified)
+            await _provider.UpdateCronTickerOccurrencesWithUnifiedContext(new[] { occurrence.Id }, context, CancellationToken.None);
+        else
+            await _provider.UpdateCronTickerOccurrence(context, CancellationToken.None);
+
+        await using var db = CreateVerifyContext();
+        var saved = await db.Set<CronTickerOccurrenceEntity<CronTickerEntity>>().SingleAsync(x => x.Id == occurrence.Id);
+        Assert.Equal(TickerStatus.Done, saved.Status);
+        Assert.Equal(_fixedNow, saved.UpdatedAt);
+    }
 }

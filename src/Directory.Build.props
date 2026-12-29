@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
-        <Version>1.0.0-preview.1</Version>
+        <Version>1.0.0-preview.2</Version>
         <!-- Projects that pick their own framework in the .csproj get the .NET 10 packages. -->
         <DotNetVersion>[10.0.0,11.0.0)</DotNetVersion>
         <DotNetVersion Condition="'$(TargetFramework)' == 'net9.0'">[9.0.0,10.0.0)</DotNetVersion>

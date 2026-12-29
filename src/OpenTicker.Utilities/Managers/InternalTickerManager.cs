@@ -445,6 +445,7 @@ namespace OpenTicker.Utilities.Managers
                     }).ToList()
                 });
 
+                timedOutTimeTicker.Status = TickerStatus.InProgress; // the store already saved this
                 await _notificationHubSender.UpdateTimeTickerNotifyAsync(timedOutTimeTicker).ConfigureAwait(false);
             }
 
@@ -458,6 +459,7 @@ namespace OpenTicker.Utilities.Managers
                     Retries = timedOutCronTicker.CronTicker.Retries,
                     RetryIntervals = timedOutCronTicker.CronTicker.RetryIntervals,
                     ParentId = timedOutCronTicker.CronTickerId,
+                    Status = TickerStatus.InProgress,
                     ExecutionTime = timedOutCronTicker.ExecutionTime
                 };
                 

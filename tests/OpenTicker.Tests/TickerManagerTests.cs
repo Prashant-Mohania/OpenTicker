@@ -89,7 +89,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         var result = await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -131,7 +131,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         var result = await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -154,7 +154,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         var result = await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -176,7 +176,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -198,13 +198,13 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         await _timeTickerManager.AddAsync(entity, CancellationToken.None);
 
         await _notificationHubSender.Received(1)
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>());
+            .AddTimeTickerNotifyAsync(Arg.Any<object>());
     }
 
     [Fact]
@@ -221,7 +221,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -846,7 +846,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         var result = await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -872,7 +872,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         var result = await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -899,7 +899,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         var result = await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -955,7 +955,7 @@ public class TickerManagerTests : IDisposable
             .AcquireImmediateTimeTickersAsync(Arg.Any<Guid[]>(), Arg.Any<CancellationToken>())
             .Returns(Array.Empty<TimeTickerEntity>());
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         var result = await _timeTickerManager.AddAsync(entity, CancellationToken.None);
@@ -980,7 +980,7 @@ public class TickerManagerTests : IDisposable
             .AddTimeTickers(Arg.Any<TimeTickerEntity[]>(), Arg.Any<CancellationToken>())
             .Returns(1);
         _notificationHubSender
-            .AddTimeTickerNotifyAsync(Arg.Any<Guid>())
+            .AddTimeTickerNotifyAsync(Arg.Any<object>())
             .Returns(Task.CompletedTask);
 
         await _timeTickerManager.AddAsync(entity, CancellationToken.None);
