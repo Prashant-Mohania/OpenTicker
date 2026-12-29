@@ -23,6 +23,7 @@ public class ChangeListenerTests : IDisposable
     private const string Function = "TestFunction";
     private readonly ITickerPersistenceProvider<TimeTickerEntity, CronTickerEntity> _store =
         Substitute.For<ITickerPersistenceProvider<TimeTickerEntity, CronTickerEntity>>();
+    private readonly IOpenTickerDispatcher _dispatcher = Substitute.For<IOpenTickerDispatcher>();
     private readonly List<OpenTickerChange> _changes = new();
     private readonly TickerManager<TimeTickerEntity, CronTickerEntity> _manager;
 
@@ -39,7 +40,7 @@ public class ChangeListenerTests : IDisposable
         // The first listener always fails, which must not reach the caller or the next listener.
         var sender = new ChangeListenerNotificationSender(new IOpenTickerChangeListener[] { new FailingListener(), new Listener(_changes) });
         _manager = new TickerManager<TimeTickerEntity, CronTickerEntity>(_store, Substitute.For<IOpenTickerHostScheduler>(), clock, sender,
-            new TickerExecutionContext(), Substitute.For<IOpenTickerDispatcher>());
+            new TickerExecutionContext(), _dispatcher);
     }
 
     public void Dispose() => TickerFunctionProvider.Build();
@@ -54,12 +55,12 @@ public class ChangeListenerTests : IDisposable
         _store.RemoveTimeTickers(Arg.Any<Guid[]>(), Arg.Any<CancellationToken>()).Returns(1);
 
         Assert.True((await time.AddAsync(Time())).IsSucceeded);
-        await AssertReportedAsync(OpenTickerChange.TimeTickers, () => time.AddAsync(Time()));
-        await AssertReportedAsync(OpenTickerChange.TimeTickers, () => time.UpdateAsync(Time()));
-        await AssertReportedAsync(OpenTickerChange.TimeTickers, () => time.DeleteAsync(Guid.NewGuid()));
-        await AssertReportedAsync(OpenTickerChange.TimeTickers, () => time.AddBatchAsync(new List<TimeTickerEntity> { Time() }));
-        await AssertReportedAsync(OpenTickerChange.TimeTickers, () => time.UpdateBatchAsync(new List<TimeTickerEntity> { Time() }));
-        await AssertReportedAsync(OpenTickerChange.TimeTickers, () => time.DeleteBatchAsync(new List<Guid> { Guid.NewGuid() }));
+        await AssertReportedAsync(OpenTickerChangeSubject.TimeTicker, OpenTickerChangeAction.Added, () => time.AddAsync(Time()));
+        await AssertReportedAsync(OpenTickerChangeSubject.TimeTicker, OpenTickerChangeAction.Updated, () => time.UpdateAsync(Time()));
+        await AssertReportedAsync(OpenTickerChangeSubject.TimeTicker, OpenTickerChangeAction.Removed, () => time.DeleteAsync(Guid.NewGuid()));
+        await AssertReportedAsync(OpenTickerChangeSubject.TimeTicker, OpenTickerChangeAction.Added, () => time.AddBatchAsync(new List<TimeTickerEntity> { Time() }));
+        await AssertReportedAsync(OpenTickerChangeSubject.TimeTicker, OpenTickerChangeAction.Updated, () => time.UpdateBatchAsync(new List<TimeTickerEntity> { Time() }));
+        await AssertReportedAsync(OpenTickerChangeSubject.TimeTicker, OpenTickerChangeAction.Removed, () => time.DeleteBatchAsync(new List<Guid> { Guid.NewGuid() }));
     }
 
     [Fact]
@@ -68,12 +69,12 @@ public class ChangeListenerTests : IDisposable
         ICronTickerManager<CronTickerEntity> cron = _manager;
         _store.RemoveCronTickers(Arg.Any<Guid[]>(), Arg.Any<CancellationToken>()).Returns(1);
 
-        await AssertReportedAsync(OpenTickerChange.CronTickers, () => cron.AddAsync(Cron()));
-        await AssertReportedAsync(OpenTickerChange.CronTickers, () => cron.UpdateAsync(Cron()));
-        await AssertReportedAsync(OpenTickerChange.CronTickers, () => cron.DeleteAsync(Guid.NewGuid()));
-        await AssertReportedAsync(OpenTickerChange.CronTickers, () => cron.AddBatchAsync(new List<CronTickerEntity> { Cron() }));
-        await AssertReportedAsync(OpenTickerChange.CronTickers, () => cron.UpdateBatchAsync(new List<CronTickerEntity> { Cron() }));
-        await AssertReportedAsync(OpenTickerChange.CronTickers, () => cron.DeleteBatchAsync(new List<Guid> { Guid.NewGuid() }));
+        await AssertReportedAsync(OpenTickerChangeSubject.CronTicker, OpenTickerChangeAction.Added, () => cron.AddAsync(Cron()));
+        await AssertReportedAsync(OpenTickerChangeSubject.CronTicker, OpenTickerChangeAction.Updated, () => cron.UpdateAsync(Cron()));
+        await AssertReportedAsync(OpenTickerChangeSubject.CronTicker, OpenTickerChangeAction.Removed, () => cron.DeleteAsync(Guid.NewGuid()));
+        await AssertReportedAsync(OpenTickerChangeSubject.CronTicker, OpenTickerChangeAction.Added, () => cron.AddBatchAsync(new List<CronTickerEntity> { Cron() }));
+        await AssertReportedAsync(OpenTickerChangeSubject.CronTicker, OpenTickerChangeAction.Updated, () => cron.UpdateBatchAsync(new List<CronTickerEntity> { Cron() }));
+        await AssertReportedAsync(OpenTickerChangeSubject.CronTicker, OpenTickerChangeAction.Removed, () => cron.DeleteBatchAsync(new List<Guid> { Guid.NewGuid() }));
     }
 
     [Fact]
@@ -85,13 +86,45 @@ public class ChangeListenerTests : IDisposable
     }
 
     [Fact]
-    public async Task Run_progress_is_reported()
+    public async Task Run_progress_is_reported_with_its_details()
     {
         var runs = new InternalTickerManager<TimeTickerEntity, CronTickerEntity>(_store, Substitute.For<ITickerClock>(),
             new ChangeListenerNotificationSender(new[] { new Listener(_changes) }));
-        await runs.SetTickersInProgress(new[] { new InternalFunctionContext { TickerId = Guid.NewGuid(), Type = TickerType.CronTickerOccurrence } });
-        await runs.UpdateTickerAsync(new InternalFunctionContext { TickerId = Guid.NewGuid(), Type = TickerType.TimeTicker });
-        Assert.Equal(new[] { OpenTickerChange.CronTickers, OpenTickerChange.TimeTickers }, _changes);
+        var schedule = Guid.NewGuid();
+        var context = new InternalFunctionContext { TickerId = Guid.NewGuid(), ParentId = schedule, FunctionName = Function, Type = TickerType.CronTickerOccurrence, Retries = 2 };
+        await runs.SetTickersInProgress(new[] { context });
+        context.Status = TickerStatus.Failed;
+        context.ExecutedAt = DateTime.UtcNow;
+        context.ElapsedTime = 42;
+        context.RetryCount = 2;
+        context.ExceptionDetails = "boom";
+        await runs.UpdateTickerAsync(context);
+
+        Assert.All(_changes, c => Assert.Equal((OpenTickerChangeSubject.CronTickerOccurrence, context.TickerId, schedule, Function), (c.Subject, c.Id, c.ParentId!.Value, c.Function)));
+        Assert.Equal((TickerStatus.InProgress, null, null), (_changes[0].Status!.Value, _changes[0].ExecutedAt, _changes[0].ElapsedTime));
+        var failed = _changes[1];
+        Assert.Equal((TickerStatus.Failed, context.ExecutedAt, 42L, 2, 2, "boom"),
+            (failed.Status!.Value, failed.ExecutedAt!.Value, failed.ElapsedTime!.Value, failed.RetryCount!.Value, failed.Retries!.Value, failed.ExceptionDetails));
+    }
+
+    [Fact]
+    public async Task Every_step_of_a_new_chain_is_reported()
+    {
+        var root = Time();
+        root.Children.Add(Time());
+        await ((ITimeTickerManager<TimeTickerEntity>)_manager).AddAsync(root);
+        Assert.Equal(new[] { (root.Id, null), (root.Children.Single().Id, (Guid?)root.Id) }, _changes.Select(c => (c.Id, c.ParentId)));
+    }
+
+    [Fact]
+    public async Task A_job_that_starts_at_once_is_reported_as_started()
+    {
+        var job = Time();
+        job.ExecutionTime = null;
+        _dispatcher.IsEnabled.Returns(true);
+        _store.AcquireImmediateTimeTickersAsync(Arg.Any<Guid[]>(), Arg.Any<CancellationToken>()).Returns(new[] { job });
+        await ((ITimeTickerManager<TimeTickerEntity>)_manager).AddAsync(job);
+        Assert.Equal(new TickerStatus?[] { TickerStatus.Idle, TickerStatus.InProgress }, _changes.Select(c => c.Status));
     }
 
     [Fact]
@@ -103,15 +136,18 @@ public class ChangeListenerTests : IDisposable
         services.AddSingleton<IOpenTickerChangeListener>(new Listener(_changes));
         using var provider = services.BuildServiceProvider();
 
-        provider.GetRequiredService<IOpenTickerNotificationHubSender>().AddTimeTickerNotifyAsync(Guid.NewGuid());
-        Assert.Equal(OpenTickerChange.TimeTickers, Assert.Single(_changes));
+        provider.GetRequiredService<IOpenTickerNotificationHubSender>().AddTimeTickerNotifyAsync(Time());
+        Assert.Equal(OpenTickerChangeSubject.TimeTicker, Assert.Single(_changes).Subject);
     }
 
-    private async Task AssertReportedAsync(OpenTickerChange expected, Func<Task> action)
+    private async Task AssertReportedAsync(OpenTickerChangeSubject subject, OpenTickerChangeAction expected, Func<Task> action)
     {
         _changes.Clear();
         await action();
-        Assert.Equal(expected, Assert.Single(_changes));
+        var change = Assert.Single(_changes);
+        Assert.Equal((subject, expected), (change.Subject, change.Action));
+        Assert.NotEqual(Guid.Empty, change.Id);
+        Assert.Equal(expected == OpenTickerChangeAction.Removed ? null : Function, change.Function);
     }
 
     private sealed class Listener(List<OpenTickerChange> changes) : IOpenTickerChangeListener

@@ -16,7 +16,7 @@ It needs the [Entity Framework Core storage](./storage#entity-framework-core). J
 
 ## React to changes
 
-To refresh a dashboard of your own without polling the database, register a listener. OpenTicker calls it when jobs are added, updated or removed, and when a run is queued, starts, retries or ends. It needs 1.0.0-preview.2 or later.
+To keep a dashboard of your own current without reading the database, register a listener. OpenTicker calls it when jobs are added, updated or removed, and when a run is queued, starts, retries or ends. It needs 1.0.0-preview.2 or later.
 
 ```csharp
 using OpenTicker.Utilities.Interfaces;
@@ -25,14 +25,17 @@ builder.Services.AddSingleton<IOpenTickerChangeListener, MyListener>();
 
 public class MyListener : IOpenTickerChangeListener
 {
-    public void OnChanged(OpenTickerChange change)   // TimeTickers or CronTickers
+    public void OnChanged(OpenTickerChange change)
     {
         // Return at once: this runs on the thread that made the change.
+        // For example: CronTickerOccurrence Updated, Reports.Daily, Done, 420 ms
     }
 }
 ```
 
-It reports changes made on this server only. For several servers, pass them on yourself, for example through Redis.
+`OpenTickerChange` says what changed (`Subject`, `Action`, `Id`, `ParentId`) and, except for a removed job, the function, status, times, tries and error. Job arguments are never included. An error text can hold private data, so check before you send it to other servers.
+
+Only changes made on this server are reported. For several servers, pass them on yourself, for example through Redis.
 
 ## OpenTelemetry
 

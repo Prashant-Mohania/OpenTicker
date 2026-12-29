@@ -80,7 +80,7 @@ public class RedisManagerIntegrationTests : IAsyncLifetime, IDisposable
 
         // Wire managers with real Redis provider
         var notificationHub = Substitute.For<IOpenTickerNotificationHubSender>();
-        notificationHub.AddTimeTickerNotifyAsync(Arg.Any<Guid>()).Returns(Task.CompletedTask);
+        notificationHub.AddTimeTickerNotifyAsync(Arg.Any<object>()).Returns(Task.CompletedTask);
         notificationHub.AddCronTickerNotifyAsync(Arg.Any<Guid>()).Returns(Task.CompletedTask);
 
         var hostScheduler = Substitute.For<IOpenTickerHostScheduler>();

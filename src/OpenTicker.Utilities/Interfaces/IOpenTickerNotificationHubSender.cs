@@ -12,8 +12,7 @@ namespace OpenTicker.Utilities.Interfaces
         Task AddCronTickerNotifyAsync(object cronTicker);
         Task UpdateCronTickerNotifyAsync(object cronTicker);
         Task RemoveCronTickerNotifyAsync(Guid id);
-        Task AddTimeTickerNotifyAsync(Guid id);
-        Task AddTimeTickersBatchNotifyAsync();
+        Task AddTimeTickerNotifyAsync(object timeTicker);
         Task UpdateTimeTickerNotifyAsync(object timeTicker);
         Task RemoveTimeTickerNotifyAsync(Guid id);
         void UpdateActiveThreads(string activeThreads);
