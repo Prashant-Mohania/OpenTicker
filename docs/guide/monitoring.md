@@ -14,6 +14,26 @@ app.UseJobPilot();   // dashboard at /jobpilot
 
 It needs the [Entity Framework Core storage](./storage#entity-framework-core). JobPilot's [getting started guide](https://prashant-mohania.github.io/JobPilot/guide/getting-started) has every step.
 
+## React to changes
+
+To refresh a dashboard of your own without polling the database, register a listener. OpenTicker calls it when jobs are added, updated or removed, and when a run is queued, starts, retries or ends. It needs 1.0.0-preview.2 or later.
+
+```csharp
+using OpenTicker.Utilities.Interfaces;
+
+builder.Services.AddSingleton<IOpenTickerChangeListener, MyListener>();
+
+public class MyListener : IOpenTickerChangeListener
+{
+    public void OnChanged(OpenTickerChange change)   // TimeTickers or CronTickers
+    {
+        // Return at once: this runs on the thread that made the change.
+    }
+}
+```
+
+It reports changes made on this server only. For several servers, pass them on yourself, for example through Redis.
+
 ## OpenTelemetry
 
 ```bash

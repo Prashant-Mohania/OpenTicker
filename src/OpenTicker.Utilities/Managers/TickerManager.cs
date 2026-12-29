@@ -219,6 +219,8 @@ namespace OpenTicker.Utilities.Managers
                 else
                     _openTickerHostScheduler.RestartIfNeeded(timeTicker.ExecutionTime);
                 
+                await _notificationHubSender.UpdateTimeTickerNotifyAsync(timeTicker).ConfigureAwait(false);
+
                 return new TickerResult<TTimeTicker>(timeTicker, affectedRows);
             }
             catch (Exception e)
@@ -259,6 +261,8 @@ namespace OpenTicker.Utilities.Managers
                 
                 _openTickerHostScheduler.RestartIfNeeded(nextOccurrence);
 
+                await _notificationHubSender.UpdateCronTickerNotifyAsync(cronTicker).ConfigureAwait(false);
+
                 return new TickerResult<TCronTicker>(cronTicker, affectedRows);
             }
             catch (Exception e)
@@ -274,6 +278,9 @@ namespace OpenTicker.Utilities.Managers
             if(affectedRows > 0 && _executionContext.Functions.Any(x => x.ParentId == id))
                 _openTickerHostScheduler.Restart();
 
+            if (affectedRows > 0)
+                await _notificationHubSender.RemoveCronTickerNotifyAsync(id).ConfigureAwait(false);
+
             return new TickerResult<TCronTicker>(affectedRows);
         }
 
@@ -284,6 +291,9 @@ namespace OpenTicker.Utilities.Managers
             
             if(affectedRows > 0 && _executionContext.Functions.Any(x => x.TickerId == id))
                 _openTickerHostScheduler.Restart();
+
+            if (affectedRows > 0)
+                await _notificationHubSender.RemoveTimeTickerNotifyAsync(id).ConfigureAwait(false);
 
             return new TickerResult<TTimeTicker>(affectedRows);
         }
@@ -509,6 +519,9 @@ namespace OpenTicker.Utilities.Managers
                     _openTickerHostScheduler.RestartIfNeeded(earliestExecution);
                 }
                 
+                foreach (var timeTicker in validTickers)
+                    await _notificationHubSender.UpdateTimeTickerNotifyAsync(timeTicker).ConfigureAwait(false);
+
                 return new TickerResult<List<TTimeTicker>>(validTickers, affectedRows);
             }
             catch (Exception e)
@@ -581,6 +594,9 @@ namespace OpenTicker.Utilities.Managers
                     _openTickerHostScheduler.RestartIfNeeded(earliestOccurrence);
                 }
 
+                foreach (var cronTicker in validTickers)
+                    await _notificationHubSender.UpdateCronTickerNotifyAsync(cronTicker).ConfigureAwait(false);
+
                 return new TickerResult<List<TCronTicker>>(validTickers, affectedRows);
             }
             catch (Exception e)
@@ -596,6 +612,12 @@ namespace OpenTicker.Utilities.Managers
             if (affectedRows > 0 && _executionContext.Functions.Any(x => ids.Contains(x.TickerId)))
                 _openTickerHostScheduler.Restart();
 
+            if (affectedRows > 0)
+            {
+                foreach (var id in ids)
+                    await _notificationHubSender.RemoveTimeTickerNotifyAsync(id).ConfigureAwait(false);
+            }
+
             return new TickerResult<TTimeTicker>(affectedRows);
         }
 
@@ -605,6 +627,12 @@ namespace OpenTicker.Utilities.Managers
             
             if (affectedRows > 0 && _executionContext.Functions.Any(x => ids.Contains(x.ParentId ?? Guid.Empty)))
                 _openTickerHostScheduler.Restart();
+
+            if (affectedRows > 0)
+            {
+                foreach (var id in ids)
+                    await _notificationHubSender.RemoveCronTickerNotifyAsync(id).ConfigureAwait(false);
+            }
 
             return new TickerResult<TCronTicker>(affectedRows);
         }

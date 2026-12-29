@@ -45,7 +45,7 @@ namespace OpenTicker.DependencyInjection
             services.AddSingleton<ICronTickerManager<TCronTicker>, TickerManager<TTimeTicker, TCronTicker>>();
             services.AddSingleton<IInternalTickerManager, InternalTickerManager<TTimeTicker, TCronTicker>>();
             services.AddSingleton<IOpenTickerRedisContext, NoOpOpenTickerRedisContext>();
-            services.AddSingleton<IOpenTickerNotificationHubSender, NoOpOpenTickerNotificationHubSender>();
+            services.AddSingleton<IOpenTickerNotificationHubSender, ChangeListenerNotificationSender>();
             services.AddSingleton<ITickerClock, TickerSystemClock>();
 
             // Register the initializer hosted service BEFORE scheduler services
