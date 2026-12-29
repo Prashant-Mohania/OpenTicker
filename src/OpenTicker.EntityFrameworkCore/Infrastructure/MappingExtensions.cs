@@ -10,7 +10,7 @@ namespace OpenTicker.EntityFrameworkCore.Infrastructure
     {
         internal static void UpdateCronTickerOccurrence<TCronTicker>(
             this UpdateSettersBuilder<CronTickerOccurrenceEntity<TCronTicker>> setters,
-            InternalFunctionContext functionContext)
+            InternalFunctionContext functionContext, DateTime updatedAt)
             where TCronTicker : CronTickerEntity, new()
         {
             var propsToUpdate = functionContext.GetPropsToUpdate();
@@ -59,6 +59,8 @@ namespace OpenTicker.EntityFrameworkCore.Infrastructure
             {
                 setters.SetProperty(x => x.ExecutionTime, functionContext.ExecutionTime);
             }
+
+            setters.SetProperty(x => x.UpdatedAt, updatedAt);
         }
 
         internal static void UpdateTimeTicker<TTimeTicker>(this UpdateSettersBuilder<TTimeTicker> setters,
